@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Maxilo - Rééduque ta langue où que tu sois !">
+  <title>Maxilo - Rééduque ta langue où que tu sois !</title>
+  <link rel="icon" href="https://maxilo.app/assets/logo_nouveau.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 15px;
+      width: 100%;
+    }
+
+    /* ===== SCROLL TO TOP ===== */
+    #scrollUp {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      background: #6C63FF;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 999;
+      box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+      transition: all 0.3s;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      font-size: 18px;
+    }
+
+    #scrollUp.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    #scrollUp:hover {
+      background: #5A52E0;
+      transform: translateY(-3px);
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 12px 0;
+      transition: all 0.35s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 2px 28px rgba(0, 0, 0, 0.08);
+      padding: 8px 0;
+    }
+
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar-brand img {
+      width: 64px;
+      height: 64px;
+      margin-top: 8px;
+      transition: all 0.3s;
+    }
+
+    .navbar.scrolled .navbar-brand img {
+      width: 48px;
+      height: 48px;
+      margin-top: 0;
+    }
+
+    .navbar-toggler {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .navbar-toggler span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      margin: 5px 0;
+      transition: all 0.3s;
+      border-radius: 2px;
+    }
+
+    .navbar.scrolled .navbar-toggler span {
+      background: #333;
+    }
+
+    @media (max-width: 991px) {
+      .navbar-toggler {
+        display: block;
+      }
+    }
+
+    /* ===== HERO / WELCOME AREA ===== */
+    .welcome-area {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #6C63FF 0%, #7B74FF 30%, #8B85FF 60%, #9B8FFF 100%);
+    }
+
+    .welcome-area::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -15%;
+      width: 70%;
+      height: 180%;
+      background: radial-gradient(ellipse, rgba(255,255,255,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .welcome-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      min-height: 100vh;
+      padding-top: 100px;
+      padding-bottom: 40px;
+    }
+
+    .welcome-thumb-col {
+      flex: 0 0 50%;
+      max-width: 50%;
+      display: flex;
+      justify-content: center;
+      order: 1;
+    }
+
+    .welcome-intro-col {
+      flex: 0 0 50%;
+      max-width: 50%;
+      order: 2;
+    }
+
+    .welcome-thumb img {
+      max-width: 100%;
+      height: auto;
+      filter: drop-shadow(0 20px 60px rgba(0,0,0,0.15));
+      animation: floatUpDown 3s ease-in-out infinite;
+    }
+
+    @keyframes floatUpDown {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .welcome-intro {
+      padding: 0 20px;
+    }
+
+    .welcome-intro h1 {
+      font-size: 52px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.1;
+    }
+
+    .welcome-intro h3 {
+      font-size: 22px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .welcome-intro p {
+      color: rgba(255,255,255,0.85);
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 28px;
+      font-weight: 300;
+    }
+
+    .store-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .store-buttons a {
+      display: inline-block;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .store-buttons a:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .store-buttons img {
+      height: 50px;
+    }
+
+    .welcome-intro .availability {
+      display: inline-block;
+      color: rgba(255,255,255,0.7);
+      font-size: 14px;
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    @media (max-width: 767px) {
+      .welcome-thumb-col {
+        flex: 0 0 100%;
+        max-width: 100%;
+        order: 2;
+        margin-top: 30px;
+      }
+      .welcome-intro-col {
+        flex: 0 0 100%;
+        max-width: 100%;
+        order: 1;
+        text-align: center;
+      }
+      .welcome-intro h1 {
+        font-size: 36px;
+      }
+      .welcome-intro h3 {
+        font-size: 18px;
+      }
+      .store-buttons {
+        justify-content: center;
+      }
+      .welcome-thumb img {
+        max-width: 320px;
+      }
+    }
+
+    /* ===== SECTION COMMON ===== */
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 60px;
+    }
+
+    .section-heading h2 {
+      font-size: 30px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 16px;
+    }
+
+    .section-heading p {
+      color: #666;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    /* ===== FEATURES AREA ===== */
+    .features-area {
+      background: #fff;
+      padding-top: 80px;
+      padding-bottom: 100px;
+    }
+
+    .features-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .features-slider-col {
+      flex: 0 0 calc(50% - 15px);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .features-list-col {
+      flex: 0 0 calc(50% - 15px);
+    }
+
+    /* Phone carousel */
+    .features-phone {
+      position: relative;
+      width: 260px;
+      height: 520px;
+      background: #1a1a2e;
+      border-radius: 44px;
+      padding: 10px;
+      box-shadow: 0 25px 80px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.05);
+      animation: floatUpDown 3.5s ease-in-out infinite;
+    }
+
+    .features-phone-notch {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 22px;
+      background: #1a1a2e;
+      border-radius: 0 0 14px 14px;
+      z-index: 10;
+    }
+
+    .features-phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #f0edff;
+      position: relative;
+    }
+
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.6s ease-in-out;
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      height: 100%;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      z-index: 5;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 4px;
+      background: rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: all 0.3s;
+      border: none;
+      padding: 0;
+    }
+
+    .carousel-dot.active {
+      width: 20px;
+      background: #6C63FF;
+    }
+
+    /* Feature items */
+    .features-item {
+      padding: 0;
+    }
+
+    .feature-box {
+      display: flex;
+      gap: 16px;
+      padding: 20px 8px;
+      align-items: flex-start;
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 22px;
+    }
+
+    .icon-1 { background: rgba(108, 99, 255, 0.12); }
+    .icon-2 { background: rgba(255, 101, 132, 0.12); }
+    .icon-3 { background: rgba(67, 185, 127, 0.12); }
+    .icon-4 { background: rgba(245, 166, 35, 0.12); }
+
+    .feature-box h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 6px;
+    }
+
+    .feature-box p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 767px) {
+      .features-slider-col,
+      .features-list-col {
+        flex: 0 0 100%;
+      }
+      .features-slider-col {
+        margin-bottom: 40px;
+      }
+      .features-phone {
+        width: 220px;
+        height: 440px;
+        border-radius: 36px;
+        padding: 8px;
+      }
+      .features-phone-notch {
+        width: 90px;
+        height: 18px;
+        border-radius: 0 0 10px 10px;
+      }
+      .features-phone-screen {
+        border-radius: 28px;
+      }
+    }
+
+    /* ===== FAQ AREA ===== */
+    .faq-area {
+      background: #f8f9fa;
+      padding: 100px 0;
+    }
+
+    .faq-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 40px;
+    }
+
+    .faq-col {
+      flex: 0 0 calc(50% - 20px);
+    }
+
+    .faq-card {
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .faq-card:last-child {
+      border-bottom: none;
+    }
+
+    .faq-header {
+      cursor: pointer;
+      padding: 18px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      color: #333;
+      transition: color 0.2s;
+      gap: 12px;
+    }
+
+    .faq-header:hover {
+      color: #6C63FF;
+    }
+
+    .faq-chevron {
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+      color: #999;
+      font-size: 12px;
+    }
+
+    .faq-chevron.open {
+      transform: rotate(180deg);
+      color: #6C63FF;
+    }
+
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      color: #666;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .faq-body.open {
+      padding-bottom: 18px;
+    }
+
+    @media (max-width: 767px) {
+      .faq-col {
+        flex: 0 0 100%;
+      }
+    }
+
+    /* ===== DOWNLOAD AREA ===== */
+    .download-area {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 100px 0;
+    }
+
+    .download-area::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.25);
+      pointer-events: none;
+    }
+
+    .download-area .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .download-text {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .download-text h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .download-text p {
+      color: rgba(255,255,255,0.7);
+      font-size: 15px;
+      margin-bottom: 32px;
+    }
+
+    .download-text .store-buttons {
+      justify-content: center;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer-area {
+      background: #1a1a2e;
+    }
+
+    .footer-top {
+      padding: 80px 0 40px;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .footer-col {
+      flex: 1 1 250px;
+    }
+
+    .footer-col .logo {
+      width: 52px;
+      height: 52px;
+      margin-bottom: 16px;
+    }
+
+    .footer-col > p {
+      color: #aaa;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .social-icons a {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      color: #aaa;
+      transition: all 0.2s;
+    }
+
+    .social-icons a:hover {
+      background: rgba(108, 99, 255, 0.3);
+      color: #fff;
+    }
+
+    .footer-title {
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul li {
+      padding: 7px 0;
+    }
+
+    .footer-col ul li a {
+      color: #aaa;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover {
+      color: #fff;
+    }
+
+    .footer-col .store-buttons {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col .store-buttons img {
+      height: 44px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-bottom-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      gap: 8px;
+    }
+
+    .footer-bottom-inner span {
+      color: #888;
+      font-size: 13px;
+    }
+
+    .footer-bottom-inner a {
+      color: #6C63FF;
+    }
+
+    .footer-bottom-inner a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 767px) {
+      .footer-row {
+        gap: 30px;
+      }
+      .footer-bottom-inner {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== Scroll To Top ====== -->
+  <div id="scrollUp" title="Scroll To Top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </div>
+
+  <div class="main">
+
+    <!-- ====== Header ====== -->
+    <header class="navbar" id="mainNavbar">
+      <div class="container">
+        <a class="navbar-brand" href="#home">
+          <img src="https://maxilo.app/assets/logo_langue_blanche.png" alt="Maxilo" />
+        </a>
+        <button class="navbar-toggler" id="navToggler" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ====== Welcome Area ====== -->
+    <section id="home" class="welcome-area">
+      <div class="container">
+        <div class="welcome-row">
+          <!-- Left: Phone image -->
+          <div class="welcome-thumb-col">
+            <div class="welcome-thumb">
+              <img src="https://maxilo.app/assets/img_header_2.png" alt="Maxilo App" />
+            </div>
+          </div>
+          <!-- Right: Text -->
+          <div class="welcome-intro-col">
+            <div class="welcome-intro">
+              <h1>Maxilo</h1>
+              <h3>Rééduque ta langue où que tu sois !</h3>
+              <p>Tu portes un appareil dentaire, tu ronfles, tu souffres des mâchoires ou encore tu as des troubles du langage, Maxilo est ta solution ! ✨</p>
+              <div class="store-buttons">
+                <a href="https://play.google.com/store/apps/details?id=fr.maxilo.android" target="_blank" rel="noopener noreferrer">
+                  <img src="https://maxilo.app/assets/img/icon/google-play.png" alt="Google Play" />
+                </a>
+                <a href="https://apps.apple.com/us/app/maxilo/id6449368956" target="_blank" rel="noopener noreferrer">
+                  <img src="https://maxilo.app/assets/img/icon/app-store.png" alt="App Store" />
+                </a>
+              </div>
+              <span class="availability">Maxilo est disponible sur Android et iOS !</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Features Area ====== -->
+    <section id="features" class="section features-area">
+      <div class="container">
+        <!-- Section Heading -->
+        <div class="section-heading">
+          <h2>C'est quoi Maxilo ?</h2>
+          <p>Maxilo est une application mobile qui te permet de rééduquer ta langue et autres troubles du visage grâce à des programmes de rééducation simples et ludiques tout en étant pris en charge par la sécurité sociale. Tu peux également prendre rendez-vous avec notre professionnel de santé spécialisé pour un meilleur suivi depuis l'application.</p>
+        </div>
+
+        <!-- Content -->
+        <div class="features-row">
+          <!-- Left: Phone carousel -->
+          <div class="features-slider-col">
+            <div class="features-phone">
+              <div class="features-phone-notch"></div>
+              <div class="features-phone-screen">
+                <div class="carousel-track" id="carouselTrack">
+                  <div class="carousel-slide">
+                    <img src="https://maxilo.app/assets/screen211.png" alt="Screenshot 1" />
+                  </div>
+                  <div class="carousel-slide">
+                    <img src="https://maxilo.app/assets/screen22.png" alt="Screenshot 2" />
+                  </div>
+                  <div class="carousel-slide">
+                    <img src="https://maxilo.app/assets/screen23.png" alt="Screenshot 3" />
+                  </div>
+                  <div class="carousel-slide">
+                    <img src="https://maxilo.app/assets/screen24.png" alt="Screenshot 4" />
+                  </div>
+                </div>
+                <div class="carousel-dots" id="carouselDots">
+                  <button class="carousel-dot active" data-index="0" aria-label="Slide 1"></button>
+                  <button class="carousel-dot" data-index="1" aria-label="Slide 2"></button>
+                  <button class="carousel-dot" data-index="2" aria-label="Slide 3"></button>
+                  <button class="carousel-dot" data-index="3" aria-label="Slide 4"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Feature list -->
+          <div class="features-list-col">
+            <ul class="features-item">
+              <li>
+                <div class="feature-box">
+                  <div class="feature-icon icon-1">📋</div>
+                  <div>
+                    <h3>5 programmes généraux</h3>
+                    <p>Retrouve les programmes de rééducation essentiels pour l'acquisition du bon placement de la langue à savoir : Respiration, Tonification, Déglutition et Élocution ainsi qu'un programme d'enchaînements quotidiens.</p>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div class="feature-box">
+                  <div class="feature-icon icon-2">🎯</div>
+                  <div>
+                    <h3>3 programmes spécifiques</h3>
+                    <p>Pour un accompagnement immédiat après une frénectomie, ou encore t'aider à lutter contre le bruxisme et l'apnée du sommeil.</p>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div class="feature-box">
+                  <div class="feature-icon icon-3">🎮</div>
+                  <div>
+                    <h3>Un support ludique</h3>
+                    <p>Pour t'aider dans la réalisation de tes exercices au quotidien :<br/>Entraîne-toi en temps réel en activant la caméra frontale sur plus de 60 exercices disponibles, et télécharge les fiches explicatives pour compléter les vidéos.</p>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div class="feature-box">
+                  <div class="feature-icon icon-4">📅</div>
+                  <div>
+                    <h3>Prendre rendez-vous avec notre spécialiste</h3>
+                    <p>Fini les galères pour avoir un rendez-vous, prends RDV en visio avec notre spécialiste directement depuis l'application Maxilo, en seulement 3 clics ! Et si tu as une ordonnance, tu seras pris en charge par la sécurité sociale.⚡️</p>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== FAQ Area ====== -->
+    <section id="faq" class="section faq-area">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Foire aux questions 🙋‍♂️</h2>
+          <p>Nos réponses à vos questions les plus fréquentes.</p>
+        </div>
+
+        <div class="faq-row">
+          <!-- Left column -->
+          <div class="faq-col">
+            <div class="faq-card">
+              <button class="faq-header" onclick="toggleFaq(this)">
+                <span>Maxilo, c'est quoi ?</span>
+                <span class="faq-chevron">▼</span>
+              </button>
+              <div class="faq-body">Maxilo c'est la première application en France qui te permet de rééduquer ta langue et de prendre rdv avec notre spécialiste pour un rendez-vous rapide et de qualité.</div>
+            </div>
+            <div class="faq-card">
+              <button class="faq-header" onclick="toggleFaq(this)">
+                <span>Pourquoi rééduquer sa langue ?</span>
+                <span class="faq-chevron">▼</span>
+              </button>
+              <div class="faq-body">Avoir une langue bien positionnée, c'est diminuer les risques de récidives aux traitements orthodontiques, c'est permettre une croissance symétrique des mâchoires, limitant les douleurs aux articulations temporo mandibulaires (ATM). Un mauvais placement de langue peut entrainer des troubles de diction et donc indirectement de diminuer la confiance en soi. Une langue mal positionnée favorise une respiration buccale ce qui a pour effet d'irriter le système respiratoire laissant place, par exemple, à des angines, otites à répétitions mais aussi, des troubles de la concentration et de la qualité du sommeil. Tu l'auras bien compris, il faut une langue bien placée pour être en bonne santé !</div>
+            </div>
+            <div class="faq-card">
+              <button class="faq-header" onclick="toggleFaq(this)">
+                <span>Qui est derrière Maxilo ?</span>
+                <span class="faq-chevron">▼</span>
+              </button>
+              <div class="faq-body">Je suis Myriam Beller, kiné maxillo-faciale et ostéopathe psycho somato émotionelle depuis 2008. J'ai voulu créer cette application pour aider tous les parents à ne plus courir partout pour avoir un rendez-vous, et permettre à tous les utilisateurs dès l'âge de 7 ans d'effectuer leur rééducation de la langue.</div>
+            </div>
+            <div class="faq-card">
+              <button class="faq-header" onclick="toggleFaq(this)">
+                <span>Comment prendre rdv avec mon kiné sur Maxilo ?</span>
+                <span class="faq-chevron">▼</span>
+              </button>
+              <div class="faq-body">Sur la page "Suivi", sélectionne la case "Prendre rendez-vous", tu pourras alors sélectionner un créneau qui te convient parmi ceux qui te sont proposés, ajouter ton numéro de téléphone auquel tu pourras être recontacté, et finaliser ta prise de rdv en sélectionnant la case "Réserver" !</div>
+            </div>
+            <div class="faq-card">
+              <button class="faq-header" onclick="toggleFaq(this)">
+                <span>Cela dure combien de temps la rééducation de la langue ?</span>
+                <span class="faq-chevron">▼</span>
+              </button>
+              <div class="faq-body">L'objectif est d'automatiser le bon placement de la langue, c'est-à-dire de créer un nouveau «bon» réflexe et cela n'est pas évident. Si tu fais plusieurs fois les exercices en les intégrant au maximum dans ta vie de TOUS les jours, tu auras des résultats dès le premier mois !</div>
+            </div>
+          </div>
+
+          <!-- Right column -->
+          <div class="faq-col">
+            <div class="faq-card">
+              <button class="faq-header" onclick="toggleFaq(this)">
+                <span>Cela dure combien de temps une séance en visio sur Maxilo ?</span>
+                <span class="faq-chevron">▼</span>
+              </button>
+              <div class="faq-body">Afin de t'organiser au mieux de ton côté, compte en moyenne 15 minutes de rdv en visio. Pendant ce rdv, ton kiné fera un point avec toi sur l'ensemble de tes exercices afin de t'accompagner dans ta rééducation.</div>
+            </div>
+            <div class="faq-card">
+              <button class="faq-header" onclick="toggleFaq(this)">
+                <span>Avec qui se passe le rendez-vous ?</span>
+                <span class="faq-chevron">▼</span>
+              </button>
+              <div class="faq-body">C'est avec moi, Myriam Beller ! Je suis masseur kinésithérapeute et ostéopathe maxillo-faciale depuis 2008. Depuis toujours, je reçois les patients dans mes cabinets. Afin de répondre au mieux à mes patients, j'ai voulu leur apporter un support complémentaire encore plus ludique.</div>
+            </div>
+            <div class="faq-card">
+              <button class="faq-header" onclick="toggleFaq(this)">
+                <span>Cela se passe comment une séance avec mon Kiné Maxilo ?</span>
+                <span class="faq-chevron">▼</span>
+              </button>
+              <div class="faq-body">Une fois que tu auras validé l'achat de ta séance et le rendez-vous, ton kiné Maxilo te contactera via WhatsApp, Facetime ou autre. Il pourra alors corriger tes exercices, te conseiller ceux qui sont essentiels pour un accompagnement encore plus personnalisé tout au long de ta rééducation. Arrange-toi pour être joignable, pour avoir du réseau et un verre d'eau à proximité à l'heure du rdv fixé !</div>
+            </div>
+            <div class="faq-card">
+              <button class="faq-header" onclick="toggleFaq(this)">
+                <span>L'application est-elle gratuite ?</span>
+                <span class="faq-chevron">▼</span>
+              </button>
+              <div class="faq-body">L'application Maxilo est disponible gratuitement sur le Google Play Store et l'App Store pour être téléchargée sur Android et iOS. Il existe également un système d'abonnement.</div>
+            </div>
+            <div class="faq-card">
+              <button class="faq-header" onclick="toggleFaq(this)">
+                <span>À quoi sert l'abonnement ?</span>
+                <span class="faq-chevron">▼</span>
+              </button>
+              <div class="faq-body">Grâce à l'abonnement, tu auras accès à l'ensemble des programmes de rééducation de la langue et autres troubles de la face, c'est-à-dire une soixantaine de séances en vidéo réparties en programmes prescripts par les chirurgiens maxillo-faciaux, ORL, dentistes et orthodontistes. Tu pourras les effectuer en temps réel avec l'activation de caméra frontale, tu auras des routines express, des fiches d'exercices et de lecture. Sans oublier la mascotte de l'application «Max» qui te permettra une meilleure visualisation de chaque exercice.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Download Area ====== -->
+    <section class="download-area">
+      <div class="container">
+        <div class="download-text">
+          <h2>Maxilo est disponible sur Android et iOS 🎉</h2>
+          <p>Rééduque ta langue et prends rendez-vous avec notre spécialiste.</p>
+          <div class="store-buttons">
+            <a href="https://play.google.com/store/apps/details?id=fr.maxilo.android" target="_blank" rel="noopener noreferrer">
+              <img src="https://maxilo.app/assets/img/icon/google-play.png" alt="Google Play" />
+            </a>
+            <a href="https://apps.apple.com/us/app/maxilo/id6449368956" target="_blank" rel="noopener noreferrer">
+              <img src="https://maxilo.app/assets/img/icon/app-store.png" alt="App Store" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Footer ====== -->
+    <footer class="footer-area">
+      <div class="footer-top">
+        <div class="container">
+          <div class="footer-row">
+            <!-- Col 1: Logo + Social -->
+            <div class="footer-col">
+              <img class="logo" src="https://maxilo.app/assets/logo_nouveau.png" alt="Maxilo" />
+              <p>Retrouve-nous sur les réseaux sociaux pour suivre nos aventures ! 👋</p>
+              <div class="social-icons">
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Col 2: Liens utiles -->
+            <div class="footer-col">
+              <h3 class="footer-title">Liens utiles</h3>
+              <ul>
+                <li><a href="mailto:contact@maxilo.app">Contactez-nous</a></li>
+                <li><a href="https://maxilo.app/mentions/mentions_legales.pdf">Mentions légales</a></li>
+                <li><a href="https://maxilo.app/mentions/cgu.pdf">Conditions Générales d'Utilisation</a></li>
+                <li><a href="https://maxilo.app/mentions/cgv.pdf">Conditions Générales de Vente</a></li>
+                <li><a href="https://maxilo.app/mentions/politique_confidentialite.pdf">Politique de Confidentialité</a></li>
+              </ul>
+            </div>
+
+            <!-- Col 3: Download -->
+            <div class="footer-col">
+              <h3 class="footer-title">Télécharger l'application Maxilo 🚀</h3>
+              <div class="store-buttons">
+                <a href="https://play.google.com/store/apps/details?id=fr.maxilo.android" target="_blank" rel="noopener noreferrer">
+                  <img src="https://maxilo.app/assets/img/icon/google-play-black.png" alt="Google Play" />
+                </a>
+                <a href="https://apps.apple.com/us/app/maxilo/id6449368956" target="_blank" rel="noopener noreferrer">
+                  <img src="https://maxilo.app/assets/img/icon/app-store-black.png" alt="App Store" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div class="container">
+          <div class="footer-bottom-inner">
+            <span>&copy; Copyrights Maxilo, 2023.</span>
+            <span>Réalisé à Nice par <a href="https://julienattard.fr" target="_blank" rel="noopener noreferrer">Julien Attard</a></span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Vite React entry (minimal, site is in HTML) -->
+  <div id="root" style="display:none;"></div>
+  <script type="module" src="/src/main.tsx"></script>
+
+  <!-- ====== JavaScript ====== -->
+  <script>
+    // Scroll to top button
+    var scrollUpBtn = document.getElementById('scrollUp');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 400) {
+        scrollUpBtn.classList.add('visible');
+      } else {
+        scrollUpBtn.classList.remove('visible');
+      }
+    });
+    scrollUpBtn.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Navbar scroll effect
+    var navbar = document.getElementById('mainNavbar');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Carousel
+    var currentSlide = 0;
+    var totalSlides = 4;
+    var track = document.getElementById('carouselTrack');
+    var dots = document.querySelectorAll('.carousel-dot');
+
+    function goToSlide(index) {
+      currentSlide = index;
+      track.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+      dots.forEach(function(dot, i) {
+        if (i === currentSlide) {
+          dot.classList.add('active');
+        } else {
+          dot.classList.remove('active');
+        }
+      });
+    }
+
+    dots.forEach(function(dot) {
+      dot.addEventListener('click', function() {
+        goToSlide(parseInt(dot.getAttribute('data-index')));
+      });
+    });
+
+    setInterval(function() {
+      goToSlide((currentSlide + 1) % totalSlides);
+    }, 3500);
+
+    // FAQ accordion
+    function toggleFaq(btn) {
+      var body = btn.nextElementSibling;
+      var chevron = btn.querySelector('.faq-chevron');
+      var isOpen = body.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.faq-body').forEach(function(b) {
+        b.classList.remove('open');
+        b.style.maxHeight = '0';
+      });
+      document.querySelectorAll('.faq-chevron').forEach(function(c) {
+        c.classList.remove('open');
+      });
+
+      // Open clicked if it was closed
+      if (!isOpen) {
+        body.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 20 + 'px';
+        chevron.classList.add('open');
+      }
+    }
+  </script>
+
+</body>
+</html>
